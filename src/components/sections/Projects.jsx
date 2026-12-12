@@ -10,6 +10,7 @@ const content = {
     before: '← wireframe',
     after: 'resultado final →',
     github: 'GitHub',
+    site: 'Ver sitio',
   },
   en: {
     title: 'projects',
@@ -19,6 +20,7 @@ const content = {
     before: '← wireframe',
     after: 'final result →',
     github: 'GitHub',
+    site: 'View site',
   },
 }
 
@@ -27,6 +29,7 @@ const projects = [
     name: 'Camisería Urbana',
     visual: 'camiseria',
     hasPreview: true,
+    previewImage: '/result-camiseria.png',
     type: { es: 'E-commerce Full Stack', en: 'Full Stack E-commerce' },
     date: { es: 'Ago. 2025 – Feb. 2026', en: 'Aug. 2025 – Feb. 2026' },
     desc: {
@@ -56,6 +59,13 @@ const projects = [
     name: 'DAV',
     visual: 'dav',
     hasPreview: true,
+    previewImage: '/result-dav.png',
+    referenceImage: '/figma-dav.png',
+    referenceAlt: { es: 'Exploración visual de DAV', en: 'DAV visual exploration' },
+    referenceDescription: {
+      es: 'Exploración visual — Referencias de FreeCAD y propuestas de interfaz utilizadas para definir la identidad visual de DAV.',
+      en: 'Visual exploration — FreeCAD references and interface proposals used to define DAV visual identity.',
+    },
     type: { es: 'Diseño Asistido por Voz para FreeCAD', en: 'Voice-Assisted Design for FreeCAD' },
     date: { es: 'Abr. 2026 – Oct. 2026', en: 'Apr. 2026 – Oct. 2026' },
     desc: {
@@ -80,6 +90,9 @@ const projects = [
       ],
     },
     githubUrl: 'https://github.com/DAv-Project-Team-UADER/DAV',
+    links: [
+      { type: 'site', url: 'https://dav-atria-web.vercel.app/DAV' },
+    ],
   },
   {
     name: 'RawDoc Pipeline',
@@ -110,7 +123,85 @@ const projects = [
     },
     githubUrl: 'https://github.com/micasaul/RawDoc-Pipeline',
   },
+  {
+    name: 'Shogun',
+    visual: 'shogun',
+    hasPreview: true,
+    previewImage: '/list-shogun.jpg',
+    referenceImage: '/home-shogun.jpg',
+    referenceAlt: { es: 'Página principal de Shogun', en: 'Shogun homepage' },
+    referenceDescription: {
+      es: 'Identidad visual y página principal del emprendimiento de amigurumis.',
+      en: 'Visual identity and homepage for the amigurumi business.',
+    },
+    type: {
+      es: 'Diseñadora y desarrolladora web · Colaboración independiente',
+      en: 'Web Designer & Developer · Independent Collaboration',
+    },
+    date: { es: 'Ago. – Nov. 2026', en: 'Aug. – Nov. 2026' },
+    desc: {
+      es: 'Catálogo web para un emprendimiento de amigurumis, con presentación de productos, navegación e identidad visual propia.',
+      en: 'Web catalog for an amigurumi business, with product presentation, navigation and its own visual identity.',
+    },
+    stack: ['HTML', 'CSS', 'JavaScript', 'Figma', 'GitHub'],
+    details: {
+      es: [
+        'Diseñé la identidad visual y la interfaz del emprendimiento',
+        'Organicé el catálogo digital de productos',
+        'Adapté el sitio a distintos dispositivos y lo publiqué',
+      ],
+      en: [
+        'Designed the business visual identity and interface',
+        'Organized the digital product catalog',
+        'Made the site responsive and published it',
+      ],
+    },
+    links: [
+      { type: 'site', url: 'https://shogun-amigurumis.vercel.app/' },
+    ],
+  },
+  {
+    name: 'Atria',
+    visual: 'atria',
+    hasPreview: true,
+    previewImage: '/result-atria.png',
+    previewAlt: 'Interfaz de escritorio de Atria en FreeCAD',
+    referenceImage: '/web-atria.png',
+    referenceAlt: { es: 'Página web de Atria', en: 'Atria website' },
+    referenceDescription: {
+      es: 'Identidad visual y diseño de la página web de Atria.',
+      en: 'Atria website design and visual identity.',
+    },
+    type: {
+      es: 'Diseño asistido por voz para BIM',
+      en: 'Voice-Assisted Design for BIM',
+    },
+    date: { es: 'Sep. – Nov. 2026', en: 'Sep. – Nov. 2026' },
+    desc: {
+      es: 'Sistema de diseño asistido por voz integrado a FreeCAD, orientado a facilitar el modelado mediante comandos de voz como alternativa al uso de mouse y teclado, con especial enfoque en el banco de trabajo BIM.',
+      en: 'A voice-assisted design system integrated with FreeCAD, intended to make modeling easier through voice commands as an alternative to using a mouse and keyboard, with a special focus on the BIM workbench.',
+    },
+    stack: ['HTML', 'CSS', 'JavaScript', 'Figma', 'Python', 'PySide6', 'FreeCAD', 'Vosk'],
+    details: {
+      es: [
+        'Dirigí la práctica y coordiné los equipos, la planificación y el seguimiento de entregables',
+        'Desarrollé la identidad visual: logotipo, paleta de colores y criterios gráficos',
+        'Diseñé y desarrollé la página web del proyecto',
+      ],
+      en: [
+        'Led the practicum and coordinated teams, planning and deliverable tracking',
+        'Created the visual identity: logo, color palette and graphic guidelines',
+        'Designed and developed the project website',
+      ],
+    },
+    links: [
+      { type: 'github', url: 'https://github.com/DAv-Project-Team-UADER/Atria' },
+      { type: 'site', url: 'https://dav-atria-web.vercel.app/atria' },
+    ],
+  },
 ]
+
+const projectOrder = ['Shogun', 'DAV', 'Atria', 'Camisería Urbana', 'RawDoc Pipeline']
 
 function Comparator({ hint }) {
   const [pos, setPos] = useState(50)
@@ -167,6 +258,14 @@ function Comparator({ hint }) {
 }
 
 function ProjectVisual({ project, onClick }) {
+    if (project.previewImage) {
+      return (
+        <button type="button" className={styles.previewButton} onClick={onClick} aria-label={`Abrir vista completa de ${project.name}`}>
+          <img src={project.previewImage} alt={project.previewAlt ?? project.name} />
+        </button>
+      )
+    }
+
     if (project.visual === 'camiseria') {
       return (
         <button type="button" className={styles.previewButton} onClick={onClick} aria-label={`Abrir vista completa de ${project.name}`}>
@@ -197,10 +296,10 @@ function ProjectVisual({ project, onClick }) {
     const [open, setOpen] = useState(false)
     const [lightboxOpen, setLightboxOpen] = useState(false)
     const hasComparator = project.visual === 'camiseria'
-    const hasReference = project.visual === 'dav'
+    const hasReference = Boolean(project.referenceImage)
     const hasPreview = project.hasPreview ?? true
 
-    const previewImage = project.visual === 'camiseria' ? '/result-camiseria.png' : project.visual === 'dav' ? '/result-dav.png' : null
+    const previewImage = project.previewImage ?? null
 
     return (
       <div className={`${styles.card} ${!hasPreview ? styles.cardNoPreview : ''}`}>
@@ -226,7 +325,7 @@ function ProjectVisual({ project, onClick }) {
               <button type="button" className={styles.lightboxClose} onClick={() => setLightboxOpen(false)} aria-label="Cerrar imagen">
                 ×
               </button>
-              <img className={styles.lightboxImage} src={previewImage} alt={project.name} />
+              <img className={styles.lightboxImage} src={previewImage} alt={project.previewAlt ?? project.name} />
             </div>
           </div>
         )}
@@ -256,7 +355,12 @@ function ProjectVisual({ project, onClick }) {
                 <polyline points="6 9 12 15 18 9" />
               </svg>
             </button>
-            <a className={styles.projLink} href={project.githubUrl} target="_blank" rel="noreferrer">{labels.github}</a>
+            {project.githubUrl && (
+              <a className={styles.projLink} href={project.githubUrl} target="_blank" rel="noreferrer">{labels.github}</a>
+            )}
+            {project.links?.map(link => (
+              <a key={link.type} className={styles.projLink} href={link.url} target="_blank" rel="noreferrer">{labels[link.type]}</a>
+            ))}
           </div>
         </div>
 
@@ -273,16 +377,8 @@ function ProjectVisual({ project, onClick }) {
             )}
             {hasReference && (
               <div className={styles.referenceCol}>
-                <img
-                  className={styles.referenceImage}
-                  src="/figma-dav.png"
-                  alt="DAV visual exploration"
-                />
-                <p className={styles.referenceHint}>
-                  {lang === 'es'
-                    ? 'EXPLORACIÓN VISUAL — Referencias de FreeCAD y propuestas de interfaz utilizadas para definir la identidad visual de DAV.'
-                    : 'VISUAL EXPLORATION — FreeCAD references and interface proposals used to define DAV visual identity.'}
-                </p>
+                <img className={styles.referenceImage} src={project.referenceImage} alt={project.referenceAlt[lang]} />
+                <p className={styles.referenceHint}>{project.referenceDescription[lang]}</p>
               </div>
             )}
             <div className={`${styles.detailList} ${!hasComparator && !hasReference ? styles.detailListFull : ''}`}>
@@ -306,7 +402,7 @@ export function Projects({ lang }) {
     <section id="projects" className={styles.section}>
       <p className={styles.sectionTitle}>{labels.title}</p>
       <div className={styles.projectList}>
-        {projects.map(project => (
+        {[...projects].sort((a, b) => projectOrder.indexOf(a.name) - projectOrder.indexOf(b.name)).map(project => (
           <ProjectCard key={project.name} project={project} lang={lang} labels={labels} />
         ))}
       </div>
