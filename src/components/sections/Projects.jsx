@@ -57,7 +57,7 @@ const projects = [
     visual: 'dav',
     hasPreview: true,
     type: { es: 'Diseño Asistido por Voz para FreeCAD', en: 'Voice-Assisted Design for FreeCAD' },
-    date: { es: 'Abr. 2026 – Actualidad', en: 'Apr. 2026 – Present' },
+    date: { es: 'Abr. 2026 – Oct. 2026', en: 'Apr. 2026 – Oct. 2026' },
     desc: {
       es: 'Interfaz de control por voz para FreeCAD orientada a personas con movilidad reducida, con herramientas para registrar y consultar las acciones realizadas.',
       en: 'Voice-control interface for FreeCAD designed for people with reduced mobility, with tools to record and review user actions.',
@@ -86,7 +86,7 @@ const projects = [
     visual: 'rawdoc',
     hasPreview: false,
     type: { es: 'Pipeline Inteligente para Análisis Estructural de Documentos Normativos', en: 'Intelligent Pipeline for Structural Analysis of Regulatory Documents' },
-    date: { es: 'Abr. 2026 – Actualidad', en: 'Apr. 2026 – Present' },
+    date: { es: 'Abr. 2026 – Nov. 2026', en: 'Apr. 2026 – Nov. 2026' },
     desc: {
       es: 'Proyecto de investigación para digitalizar y analizar documentos normativos históricos mediante OCR y detección de estructuras documentales.',
       en: 'Research project to digitize and analyze historical regulatory documents using OCR and document-structure detection.',

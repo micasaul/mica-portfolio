@@ -33,8 +33,8 @@ export function Hero({ lang }) {
         <p className={styles.bio}>{t.bio}</p>
 
         <div className={styles.links}>
-          <a className={styles.btnPrimary} href="/cv-es.pdf" target="_blank">{t.cvEs}</a>
-          <a className={styles.btnPrimary} href="/cv-en.pdf" target="_blank">{t.cvEn}</a>
+          <a className={styles.btnPrimary} href="https://drive.google.com/file/d/13vTa9R0apkbNlIx6xuv-Gqqvt8trqdZG/view?usp=sharing" target="_blank" rel="noreferrer">{t.cvEs}</a>
+          <a className={styles.btnPrimary} href="https://drive.google.com/file/d/11XL9AjfvjH1Ie-AIhKUeVI0vBqkPMSaZ/view?usp=sharing" target="_blank" rel="noreferrer">{t.cvEn}</a>
           <a className={styles.btnPrimary} href="https://github.com/micasaul" target="_blank">GitHub</a>
           <a className={styles.btnPrimary} href="https://linkedin.com/in/micaela-saül-8b4b8622b" target="_blank">LinkedIn</a>
         </div>

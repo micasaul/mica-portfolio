@@ -29,15 +29,17 @@ const education = [
       es: 'Certificación de inglés nivel C1 con puntaje 188.',
       en: 'English certification at C1 level with a score of 188.',
     },
+    certificateUrl: 'https://www.cambridgeenglish.org/exams-and-tests/advanced/',
   },
   {
     type: { es: 'Curso', en: 'Course' },
     name: { es: 'Diseño UX/UI', en: 'UX/UI Design' },
-    date: { es: 'UNLP · En curso', en: 'UNLP · In progress' },
+    date: { es: 'UNLP · Ago. 2026 – Nov. 2026', en: 'UNLP · Aug. 2026 – Nov. 2026' },
     desc: {
       es: 'Formación complementaria enfocada en diseño de interfaces, experiencia de usuario y prototipado.',
       en: 'Complementary training focused on interface design, user experience and prototyping.',
     },
+    certificateUrl: 'https://drive.google.com/file/d/1aHviL5bjz87rr_ViEWvCTqpnzDn7xAbw/view?usp=sharing',
   },
   {
     type: { es: 'Curso', en: 'Course' },
