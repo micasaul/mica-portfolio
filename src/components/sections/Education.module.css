@@ -91,26 +91,25 @@
 
 .certLink {
   align-self: flex-start;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 0.7rem 1rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.04);
+  gap: 6px;
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 1.5px solid var(--color-bg);
+  background: var(--color-glow-bg);
   color: var(--color-bg);
   text-decoration: none;
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: lowercase;
-  transition: transform 0.2s ease, background 0.2s ease;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: background 0.2s, color 0.2s;
 }
 
 .certLink:hover {
-  transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--color-bg);
+  color: var(--color-glow-bg);
 }
 
 @media (max-width: 980px) {
@@ -137,7 +136,4 @@
     font-size: 20px;
   }
 
-  .certLink {
-    width: 100%;
-  }
 }
